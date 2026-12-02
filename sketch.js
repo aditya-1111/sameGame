@@ -8,7 +8,6 @@ const {
 const { getClickedPosition } = require("./player");
 const { removeRelatedBoxes, hasNeighbours } = require("./geometry");
 const { isGameOver, drawGameOver } = require("./game");
-const grid = require("./grid");
 
 const running = () => {
   return !r.WindowShouldClose();
@@ -45,11 +44,13 @@ const update = ({ gridSpec, gameState }) => {
 
   const position = getClickedPosition();
 
-  if (position) {
-    const box = getClickedBox(position, gridSpec);
-    if (hasNeighbours(box, gridSpec.grid)) {
-      removeRelatedBoxes(box, gridSpec.grid);
-    }
+  if (!position) {
+    return;
+  }
+
+  const box = getClickedBox(position, gridSpec);
+  if (hasNeighbours(box, gridSpec.grid)) {
+    removeRelatedBoxes(box, gridSpec.grid);
   }
 
   gridSpec.grid = updateGrid(gridSpec.grid);
