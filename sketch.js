@@ -7,6 +7,7 @@ const {
 } = require("./grid");
 const { getClickedPosition } = require("./player");
 const { removeRelatedBoxes } = require("./geometry");
+const { isGameOver, drawGameOver } = require("./game");
 
 const running = function () {
   return !r.WindowShouldClose();
@@ -20,16 +21,26 @@ const setup = function () {
     fps: 50,
   };
 
+  const gameState = {
+    isGameOver: false,
+  };
+
   const gridSpec = createGrid();
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
 
-  return { screen, gridSpec };
+  return { screen, gridSpec, gameState };
 };
 
-const update = function ({ screen, gridSpec }) {
+const update = function ({ gridSpec, gameState }) {
+  gameState.isGameOver = isGameOver(gridSpec.grid);
+
+  if (gameState.isGameOver) {
+    return;
+  }
+
   const position = getClickedPosition();
 
   if (position) {
@@ -40,11 +51,15 @@ const update = function ({ screen, gridSpec }) {
   gridSpec.grid = updateGrid(gridSpec.grid);
 };
 
-const draw = function ({ screen, gridSpec }) {
+const draw = function ({ gridSpec, screen, gameState }) {
   r.BeginDrawing();
   r.ClearBackground(r.BLACK);
 
   displayGrid(gridSpec);
+
+  if (gameState.isGameOver) {
+    drawGameOver(screen);
+  }
 
   r.EndDrawing();
 };
