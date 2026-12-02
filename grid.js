@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const generateRandomGrid = function (min, max, size) {
+const generateRandomGrid = (min, max, size) => {
   const grid = [];
 
   for (let row = 0; row < size; row++) {
@@ -16,14 +16,14 @@ const generateRandomGrid = function (min, max, size) {
   return grid;
 };
 
-const createGrid = function () {
+const createGrid = () => {
   return {
-    size: 5,
-    grid: generateRandomGrid(0, 3, 5),
+    size: 10,
+    grid: generateRandomGrid(0, 3, 10),
   };
 };
 
-const getPalette = function () {
+const getPalette = () => {
   return {
     0: r.RED,
     1: r.YELLOW,
@@ -32,7 +32,7 @@ const getPalette = function () {
   };
 };
 
-const getClickedBox = function (position, gridSpec) {
+const getClickedBox = (position, gridSpec) => {
   const height = r.GetScreenHeight();
 
   const boxSize = height / gridSpec.size;
@@ -42,7 +42,7 @@ const getClickedBox = function (position, gridSpec) {
   return { x, y };
 };
 
-const updateGrid = function (grid) {
+const updateGrid = (grid) => {
   for (let i = 0; i < grid.length; i++) {
     if (grid[i].length === 0) {
       grid.splice(i, 1);
@@ -52,7 +52,7 @@ const updateGrid = function (grid) {
   return grid;
 };
 
-const displayGrid = function (gridSpec) {
+const displayGrid = (gridSpec) => {
   const height = r.GetScreenHeight();
   const palette = getPalette();
 

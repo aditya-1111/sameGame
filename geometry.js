@@ -1,8 +1,8 @@
-const calcOffset = function (outer, inner) {
+const calcOffset = (outer, inner) => {
   return (outer - inner) / 2;
 };
 
-const removeMatchedNeighbours = function (position, grid) {
+const removeMatchedNeighbours = (position, grid) => {
   const number = grid[position.x][position.y];
 
   for (let row = grid.length - 1; row >= 0; row--) {
@@ -14,7 +14,7 @@ const removeMatchedNeighbours = function (position, grid) {
   }
 };
 
-const checkNeightbours = function (position, grid, number) {
+const checkNeightbours = (position, grid, number) => {
   const directions = [
     [1, 0],
     [0, 1],
@@ -36,7 +36,7 @@ const checkNeightbours = function (position, grid, number) {
   }
 };
 
-const floodFill = function (position, grid, number) {
+const floodFill = (position, grid, number) => {
   if (grid[position.x][position.y] === number) {
     grid[position.x][position.y] = -1;
     checkNeightbours(position, grid, number);
@@ -45,7 +45,7 @@ const floodFill = function (position, grid, number) {
   return;
 };
 
-const removeRelatedBoxes = function (position, grid) {
+const removeRelatedBoxes = (position, grid) => {
   const number = grid[position.x][position.y];
 
   floodFill(position, grid, number);

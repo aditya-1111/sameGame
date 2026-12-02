@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const getClickedPosition = function () {
+const getClickedPosition = () => {
   if (r.IsGestureDetected(r.GESTURE_TAP)) {
     return r.GetMousePosition();
   }
