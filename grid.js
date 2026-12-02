@@ -1,12 +1,12 @@
 const r = require("raylib");
 
-const randomGrid = function (min, max, size) {
+const generateRandomGrid = function (min, max, size) {
   const grid = [];
 
   for (let row = 0; row < size; row++) {
     const row = [];
     for (let col = 0; col < size; col++) {
-      const element = Math.floor(Math.random() * max) + min;
+      const element = Math.floor(Math.random() * (max - min + 1)) + min;
       row.push(element);
     }
 
@@ -16,10 +16,10 @@ const randomGrid = function (min, max, size) {
   return grid;
 };
 
-const gridConfig = function () {
+const createGrid = function () {
   return {
-    size: 10,
-    grid: randomGrid(0, 3, 10),
+    size: 14,
+    grid: generateRandomGrid(0, 3, 14),
   };
 };
 
@@ -29,13 +29,11 @@ const getPalette = function () {
     1: r.YELLOW,
     2: r.DARKGREEN,
     3: r.ORANGE,
-    100: r.GRAY,
   };
 };
 
 const getClickedBox = function (position, gridSpec) {
   const height = r.GetScreenHeight();
-  const width = r.GetScreenWidth();
 
   const boxSize = height / gridSpec.size;
   const x = Math.abs(Math.floor(position.x / boxSize));
@@ -46,11 +44,8 @@ const getClickedBox = function (position, gridSpec) {
 
 const updateGrid = function (grid) {
   for (let i = 0; i < grid.length; i++) {
-    // console.log(grid[i]);
-
-    if (grid[i] + "" === "" + []) {
+    if (grid[i].length === 0) {
       grid.splice(i, 1);
-      // console.log(grid.splice(i, 1));
     }
   }
 
@@ -59,7 +54,6 @@ const updateGrid = function (grid) {
 
 const displayGrid = function (gridSpec) {
   const height = r.GetScreenHeight();
-  const width = r.GetScreenWidth();
   const palette = getPalette();
 
   const boxSize = height / gridSpec.size;
@@ -74,13 +68,14 @@ const displayGrid = function (gridSpec) {
       };
 
       r.DrawRectangleRec(shape, palette[gridSpec.grid[row][col]]);
+      r.DrawRectangleLinesEx(shape, 2, r.BLACK);
     }
   }
 };
 
 module.exports = {
-  gridConfig,
-  randomGrid,
+  gridConfig: createGrid,
+  generateRandomGrid,
   getClickedBox,
   displayGrid,
   updateGrid,

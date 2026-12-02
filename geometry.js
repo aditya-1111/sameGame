@@ -2,7 +2,7 @@ const calcOffset = function (outer, inner) {
   return (outer - inner) / 2;
 };
 
-const removeSameNeighbours = function (position, grid) {
+const removeMatchedNeighbours = function (position, grid) {
   const number = grid[position.x][position.y];
 
   for (let row = grid.length - 1; row >= 0; row--) {
@@ -25,7 +25,6 @@ const checkNeightbours = function (position, grid, number) {
   for (const [row, col] of directions) {
     const x = position.x + row;
     const y = position.y + col;
-    // console.log(x, y, position);
 
     if (x < 0 || y < 0 || x >= grid.length || y >= grid[x].length) {
       continue;
@@ -39,7 +38,7 @@ const checkNeightbours = function (position, grid, number) {
 
 const floodFill = function (position, grid, number) {
   if (grid[position.x][position.y] === number) {
-    grid[position.x][position.y] = 100;
+    grid[position.x][position.y] = -1;
     checkNeightbours(position, grid, number);
   }
 
@@ -50,7 +49,7 @@ const removeRelatedBoxes = function (position, grid) {
   const number = grid[position.x][position.y];
 
   floodFill(position, grid, number);
-  removeSameNeighbours(position, grid);
+  removeMatchedNeighbours(position, grid);
 };
 
 module.exports = {

@@ -1,6 +1,6 @@
 const r = require("raylib");
 const {
-  gridConfig,
+  gridConfig: createGrid,
   getClickedBox,
   updateGrid,
   displayGrid,
@@ -20,7 +20,7 @@ const setup = function () {
     fps: 50,
   };
 
-  const gridSpec = gridConfig();
+  const gridSpec = createGrid();
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(screen.width, screen.height, screen.title);
@@ -36,7 +36,6 @@ const update = function ({ screen, gridSpec }) {
     const box = getClickedBox(position, gridSpec);
     removeRelatedBoxes(box, gridSpec.grid);
   }
-  // console.log(gridSpec.grid);
 
   gridSpec.grid = updateGrid(gridSpec.grid);
 };
