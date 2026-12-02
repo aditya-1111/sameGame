@@ -1,11 +1,5 @@
 const r = require("raylib");
-
-const DIRECTIONS = [
-  [1, 0],
-  [0, 1],
-  [-1, 0],
-  [0, -1],
-];
+const { hasNeighbours } = require("./geometry");
 
 const isGameOver = (grid) => {
   for (let x = 0; x < grid.length; x++) {
@@ -17,23 +11,6 @@ const isGameOver = (grid) => {
   }
 
   return true;
-};
-
-const hasNeighbours = (position, grid) => {
-  for (const [row, col] of DIRECTIONS) {
-    const x = position.x + row;
-    const y = position.y + col;
-
-    if (x < 0 || y < 0 || x >= grid.length || y >= grid[x].length) {
-      continue;
-    }
-
-    if (grid[x][y] === grid[position.x][position.y]) {
-      return true;
-    }
-  }
-
-  return false;
 };
 
 const drawGameOver = (screen) => {

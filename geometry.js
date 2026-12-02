@@ -1,5 +1,25 @@
-const calcOffset = (outer, inner) => {
-  return (outer - inner) / 2;
+const hasNeighbours = (position, grid) => {
+  const directions = [
+    [1, 0],
+    [0, 1],
+    [-1, 0],
+    [0, -1],
+  ];
+
+  for (const [row, col] of directions) {
+    const x = position.x + row;
+    const y = position.y + col;
+
+    if (x < 0 || y < 0 || x >= grid.length || y >= grid[x].length) {
+      continue;
+    }
+
+    if (grid[x][y] === grid[position.x][position.y]) {
+      return true;
+    }
+  }
+
+  return false;
 };
 
 const removeMatchedNeighbours = (position, grid) => {
@@ -53,6 +73,6 @@ const removeRelatedBoxes = (position, grid) => {
 };
 
 module.exports = {
-  calcOffset,
   removeRelatedBoxes,
+  hasNeighbours,
 };

@@ -6,8 +6,9 @@ const {
   displayGrid,
 } = require("./grid");
 const { getClickedPosition } = require("./player");
-const { removeRelatedBoxes } = require("./geometry");
+const { removeRelatedBoxes, hasNeighbours } = require("./geometry");
 const { isGameOver, drawGameOver } = require("./game");
+const grid = require("./grid");
 
 const running = () => {
   return !r.WindowShouldClose();
@@ -23,6 +24,7 @@ const setup = () => {
 
   const gameState = {
     isGameOver: false,
+    score: 0,
   };
 
   const gridSpec = createGrid();
@@ -45,7 +47,9 @@ const update = ({ gridSpec, gameState }) => {
 
   if (position) {
     const box = getClickedBox(position, gridSpec);
-    removeRelatedBoxes(box, gridSpec.grid);
+    if (hasNeighbours(box, gridSpec.grid)) {
+      removeRelatedBoxes(box, gridSpec.grid);
+    }
   }
 
   gridSpec.grid = updateGrid(gridSpec.grid);
