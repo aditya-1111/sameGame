@@ -37,6 +37,7 @@ const setup = () => {
 
 const update = ({ gridSpec, gameState }) => {
   gameState.isGameOver = isGameOver(gridSpec.grid);
+  gridSpec.grid = updateGrid(gridSpec.grid);
 
   if (gameState.isGameOver) {
     return;
@@ -52,8 +53,6 @@ const update = ({ gridSpec, gameState }) => {
   if (hasNeighbours(box, gridSpec.grid)) {
     removeRelatedBoxes(box, gridSpec.grid);
   }
-
-  gridSpec.grid = updateGrid(gridSpec.grid);
 };
 
 const draw = ({ gridSpec, screen, gameState }) => {
