@@ -10,13 +10,8 @@ const hasNeighbours = (position, grid) => {
     const x = position.x + row;
     const y = position.y + col;
 
-    if (x < 0 || y < 0 || x >= grid.length || y >= grid[x].length) {
-      continue;
-    }
-
-    if (grid[x][y] === grid[position.x][position.y]) {
-      return true;
-    }
+    if (x < 0 || y < 0 || x >= grid.length || y >= grid[x].length) continue;
+    if (grid[x][y] === grid[position.x][position.y]) return true;
   }
 
   return false;
@@ -46,9 +41,7 @@ const checkNeightbours = (position, grid, number) => {
     const x = position.x + row;
     const y = position.y + col;
 
-    if (x < 0 || y < 0 || x >= grid.length || y >= grid[x].length) {
-      continue;
-    }
+    if (x < 0 || y < 0 || x >= grid.length || y >= grid[x].length) continue;
 
     if (grid[x][y] === number) {
       floodFill({ x, y }, grid, number);

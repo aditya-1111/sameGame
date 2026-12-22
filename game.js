@@ -2,15 +2,9 @@ const r = require("raylib");
 const { hasNeighbours } = require("./geometry");
 
 const isGameOver = (grid) => {
-  for (let x = 0; x < grid.length; x++) {
-    for (let y = 0; y < grid[x].length; y++) {
-      if (hasNeighbours({ x, y }, grid)) {
-        return false;
-      }
-    }
-  }
-
-  return true;
+  return grid.every((row, rowIndex) =>
+    row.every((_, col) => !hasNeighbours({ x: rowIndex, y: col }, grid)),
+  );
 };
 
 const drawGameOver = (screen) => {

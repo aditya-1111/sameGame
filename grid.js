@@ -18,8 +18,8 @@ const generateRandomGrid = (min, max, size) => {
 
 const createGrid = () => {
   return {
-    size: 10,
-    grid: generateRandomGrid(0, 3, 10),
+    size: 5,
+    grid: generateRandomGrid(0, 3, 5),
   };
 };
 

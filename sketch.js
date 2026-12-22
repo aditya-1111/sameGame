@@ -37,17 +37,14 @@ const setup = () => {
 
 const update = ({ gridSpec, gameState }) => {
   gameState.isGameOver = isGameOver(gridSpec.grid);
-  gridSpec.grid = updateGrid(gridSpec.grid);
 
-  if (gameState.isGameOver) {
-    return;
-  }
+  if (gameState.isGameOver) return;
+
+  gridSpec.grid = updateGrid(gridSpec.grid);
 
   const position = getClickedPosition();
 
-  if (!position) {
-    return;
-  }
+  if (!position) return;
 
   const box = getClickedBox(position, gridSpec);
   if (hasNeighbours(box, gridSpec.grid)) {
@@ -61,9 +58,7 @@ const draw = ({ gridSpec, screen, gameState }) => {
 
   displayGrid(gridSpec);
 
-  if (gameState.isGameOver) {
-    drawGameOver(screen);
-  }
+  if (gameState.isGameOver) drawGameOver(screen);
 
   r.EndDrawing();
 };
